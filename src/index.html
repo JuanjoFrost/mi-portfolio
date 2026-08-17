@@ -1,11 +1,41 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="utf-8">
-  <title>MiPortfolio</title>
+  <title>Juan José Marco González · Ingeniero en informática</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Desarrollo de aplicaciones web y móviles a medida en Santiago de Chile. Angular, micro frontends y arquitectura hexagonal, con capacidad full stack en .NET, SQL Server y React Native.">
+  <meta name="author" content="Juan José Marco González">
+  <meta name="theme-color" content="#2563eb">
+
+  <!-- Open Graph / redes sociales -->
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Juan José Marco González · Ingeniero en informática">
+  <meta property="og:description" content="Desarrollo de aplicaciones web y móviles a medida. Angular, micro frontends y arquitectura hexagonal, del modelo de datos a la interfaz.">
+  <meta property="og:locale" content="es_ES">
+
   <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet">
+
+  <script>
+    // Aplica el tema guardado antes del primer pintado para evitar parpadeo.
+    (function () {
+      try {
+        var saved = localStorage.getItem('portfolio-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.dataset.theme = saved;
+        } else {
+          document.documentElement.dataset.theme =
+            window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
 </head>
 <body>
   <app-root></app-root>

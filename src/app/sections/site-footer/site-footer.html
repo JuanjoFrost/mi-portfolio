@@ -1,0 +1,22 @@
+<footer class="footer">
+  <div class="container footer__inner">
+    <p class="footer__copy">© {{ year }} {{ name }}</p>
+
+    <ul class="footer__socials">
+      @for (social of socials; track social.url) {
+        <li>
+          <a
+            [href]="social.url"
+            [attr.target]="social.icon === 'email' || social.icon === 'phone' ? null : '_blank'"
+            rel="noopener"
+            [attr.aria-label]="social.label"
+          >
+            <app-icon [name]="social.icon" [size]="18" />
+          </a>
+        </li>
+      }
+    </ul>
+
+    <a class="footer__top" href="#inicio">Volver arriba</a>
+  </div>
+</footer>

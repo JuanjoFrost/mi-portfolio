@@ -1,0 +1,31 @@
+@if (items.length) {
+  <section class="companies" aria-label="Empresas y equipos con los que he trabajado">
+    <div class="container" appReveal>
+      <p class="companies__lead">{{ lead }}</p>
+    </div>
+
+    <div class="marquee">
+      <div class="marquee__track">
+        @for (copy of copies; track copy) {
+          <ul class="marquee__group" [attr.aria-hidden]="copy > 0 ? 'true' : null">
+            @for (company of items; track company.name) {
+              <li class="companies__item">
+                @if (company.logo) {
+                  <img
+                    class="companies__logo"
+                    [src]="company.logo"
+                    [alt]="company.name"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                } @else {
+                  <span class="companies__name">{{ company.name }}</span>
+                }
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    </div>
+  </section>
+}

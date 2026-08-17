@@ -1,0 +1,35 @@
+@if (items.length) {
+  <section class="section section--alt" id="proyectos">
+    <div class="container">
+      <header class="section__head" appReveal>
+        <span class="section__eyebrow">Portfolio</span>
+        <h2 class="section__title">Proyectos</h2>
+      </header>
+
+      <div class="projects">
+        @for (project of items; track project.name) {
+          <article class="card project" appReveal>
+            <h3 class="project__title">
+              @if (project.url) {
+                <a [href]="project.url" target="_blank" rel="noopener">
+                  {{ project.name }}
+                  <app-icon name="external" [size]="15" />
+                </a>
+              } @else {
+                {{ project.name }}
+              }
+            </h3>
+
+            <p class="project__desc">{{ project.description }}</p>
+
+            <ul class="project__tech">
+              @for (tech of project.tech; track tech) {
+                <li class="chip">{{ tech }}</li>
+              }
+            </ul>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+}

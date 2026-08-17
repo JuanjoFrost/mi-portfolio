@@ -1,0 +1,57 @@
+<section class="section section--alt" id="experiencia">
+  <div class="container">
+    <header class="section__head" appReveal>
+      <span class="section__eyebrow">Trayectoria</span>
+      <h2 class="section__title">Experiencia profesional</h2>
+    </header>
+
+    <ol class="timeline">
+      @for (job of items; track job.company + job.start) {
+        <li class="timeline__item" appReveal>
+          <span class="timeline__dot" aria-hidden="true"></span>
+
+          <article class="card timeline__card">
+            <div class="timeline__meta">
+              <span class="chip chip--accent">{{ job.start }} — {{ job.end || 'Actualidad' }}</span>
+              @if (job.type) {
+                <span class="timeline__type">{{ job.type }}</span>
+              }
+            </div>
+
+            <h3 class="timeline__role">{{ job.role }}</h3>
+
+            <p class="timeline__company">
+              @if (job.companyUrl) {
+                <a [href]="job.companyUrl" target="_blank" rel="noopener">
+                  {{ job.company }}
+                  <app-icon name="external" [size]="14" />
+                </a>
+              } @else {
+                <span>{{ job.company }}</span>
+              }
+              @if (job.location) {
+                <span class="timeline__location">· {{ job.location }}</span>
+              }
+            </p>
+
+            @if (job.highlights.length) {
+              <ul class="timeline__highlights">
+                @for (highlight of job.highlights; track $index) {
+                  <li>{{ highlight }}</li>
+                }
+              </ul>
+            }
+
+            @if (job.tech?.length) {
+              <ul class="timeline__tech">
+                @for (tech of job.tech; track tech) {
+                  <li class="chip">{{ tech }}</li>
+                }
+              </ul>
+            }
+          </article>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

@@ -1,0 +1,135 @@
+/* ---------- Filas de tecnologías ---------- */
+
+.row {
+  margin-bottom: 1.15rem;
+
+  &__label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+  }
+}
+
+.tech {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex: none;
+  padding: 0.62rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 520;
+  white-space: nowrap;
+  transition:
+    color 0.22s ease,
+    border-color 0.22s ease,
+    background 0.22s ease;
+
+  &:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+}
+
+/* ---------- Carrusel ---------- */
+
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+
+  &:hover .marquee__track {
+    animation-play-state: paused;
+  }
+
+  &__track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+    animation-name: skills-scroll;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+
+  &__group {
+    display: flex;
+    gap: 0.6rem;
+    padding-right: 0.6rem;
+  }
+
+  /* Filas alternas viajan en sentido contrario */
+  &--right .marquee__track {
+    animation-direction: reverse;
+  }
+}
+
+@keyframes skills-scroll {
+  to {
+    transform: translateX(-25%);
+  }
+}
+
+/* ---------- Prácticas, idiomas ---------- */
+
+.practices {
+  margin-top: clamp(1.5rem, 4vw, 2.25rem);
+  padding: clamp(1.3rem, 4vw, 1.75rem);
+
+  &__title {
+    font-size: 1.05rem;
+  }
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 1rem;
+  }
+}
+
+.subtitle {
+  margin: clamp(2rem, 5vw, 2.75rem) 0 1.25rem;
+  font-size: 1.15rem;
+}
+
+.languages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.85rem;
+}
+
+.language {
+  display: grid;
+  gap: 0.15rem;
+  padding: 1rem 1.2rem;
+
+  &__name {
+    font-weight: 570;
+  }
+
+  &__level {
+    font-size: 0.87rem;
+    color: var(--text-muted);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    overflow-x: auto;
+    mask-image: none;
+
+    &__track {
+      animation: none;
+    }
+
+    &__group[aria-hidden='true'] {
+      display: none;
+    }
+  }
+}

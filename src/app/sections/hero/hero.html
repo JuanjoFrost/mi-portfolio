@@ -1,0 +1,68 @@
+<section class="hero" id="inicio">
+  <div class="container hero__inner">
+    <div class="hero__text">
+      <p class="hero__greeting">Hola, soy</p>
+      <h1 class="hero__name">{{ profile.name }}</h1>
+      <p class="hero__headline">{{ profile.headline }}</p>
+
+      <p class="hero__location">
+        <app-icon name="location" [size]="17" />
+        <span>{{ profile.location }}</span>
+      </p>
+
+      @if (intro) {
+        <p class="hero__intro">{{ intro }}</p>
+      }
+
+      <div class="hero__actions">
+        @if (whatsapp) {
+          <a class="btn btn--primary" [href]="whatsapp.url" target="_blank" rel="noopener">
+            <app-icon name="whatsapp" [size]="18" />
+            <span>Hablemos por WhatsApp</span>
+          </a>
+        }
+
+        <a class="btn btn--ghost" href="#contacto">
+          <app-icon name="email" [size]="18" />
+          <span>Cuéntame tu proyecto</span>
+        </a>
+
+        @if (profile.resume) {
+          <a class="btn btn--ghost" [href]="profile.resume" download>
+            <app-icon name="download" [size]="18" />
+            <span>Descargar CV</span>
+          </a>
+        }
+      </div>
+
+      <ul class="hero__socials">
+        @for (social of profile.socials; track social.url) {
+          <li>
+            <a
+              [href]="social.url"
+              [attr.target]="social.icon === 'email' || social.icon === 'phone' ? null : '_blank'"
+              rel="noopener"
+              [attr.aria-label]="social.label"
+              [attr.title]="social.label"
+            >
+              <app-icon [name]="social.icon" [size]="19" />
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="hero__media" aria-hidden="true">
+      <div class="hero__glow"></div>
+      @if (profile.photo) {
+        <img class="hero__photo" [src]="profile.photo" [alt]="profile.name" />
+      } @else {
+        <div class="hero__avatar">{{ initials }}</div>
+      }
+    </div>
+  </div>
+
+  <a class="hero__scroll" href="#sobre-mi" aria-label="Ir a la sección Sobre mí">
+    <app-icon name="arrow-down" [size]="18" />
+  </a>
+</section>

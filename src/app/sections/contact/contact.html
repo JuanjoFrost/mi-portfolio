@@ -1,0 +1,42 @@
+<section class="section section--alt" id="contacto">
+  <div class="container">
+    <header class="section__head" appReveal>
+      <span class="section__eyebrow">Contacto</span>
+      <h2 class="section__title">Hablemos de tu proyecto</h2>
+      <p class="section__lead">{{ lead }}</p>
+    </header>
+
+    <ul class="contact">
+      @for (social of socials; track social.url) {
+        <li appReveal>
+          <a
+            class="card contact__item"
+            [href]="social.url"
+            [attr.target]="isExternal(social.icon) ? '_blank' : null"
+            rel="noopener"
+          >
+            <span class="contact__icon">
+              <app-icon [name]="social.icon" [size]="20" />
+            </span>
+            <span class="contact__text">
+              <span class="contact__label">{{ social.label }}</span>
+              <span class="contact__value">{{ social.value || social.label }}</span>
+            </span>
+          </a>
+        </li>
+      }
+
+      <li appReveal>
+        <div class="card contact__item contact__item--static">
+          <span class="contact__icon">
+            <app-icon name="location" [size]="20" />
+          </span>
+          <span class="contact__text">
+            <span class="contact__label">Ubicación</span>
+            <span class="contact__value">{{ location }}</span>
+          </span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
