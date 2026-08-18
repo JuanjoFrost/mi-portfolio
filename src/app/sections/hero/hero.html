@@ -1,36 +1,34 @@
 <section class="hero" id="inicio">
   <div class="container hero__inner">
     <div class="hero__text">
-      <p class="hero__greeting">Hola, soy</p>
+      <p class="hero__greeting">{{ i18n.ui('greeting') }}</p>
       <h1 class="hero__name">{{ profile.name }}</h1>
-      <p class="hero__headline">{{ profile.headline }}</p>
+      <p class="hero__headline">{{ i18n.t(profile.headline) }}</p>
 
       <p class="hero__location">
         <app-icon name="location" [size]="17" />
-        <span>{{ profile.location }}</span>
+        <span>{{ i18n.t(profile.location) }}</span>
       </p>
 
-      @if (intro) {
-        <p class="hero__intro">{{ intro }}</p>
-      }
+      <p class="hero__intro">{{ i18n.t(intro) }}</p>
 
       <div class="hero__actions">
         @if (whatsapp) {
           <a class="btn btn--primary" [href]="whatsapp.url" target="_blank" rel="noopener">
             <app-icon name="whatsapp" [size]="18" />
-            <span>Hablemos por WhatsApp</span>
+            <span>{{ i18n.ui('ctaWhatsapp') }}</span>
           </a>
         }
 
         <a class="btn btn--ghost" href="#contacto">
           <app-icon name="email" [size]="18" />
-          <span>Cuéntame tu proyecto</span>
+          <span>{{ i18n.ui('ctaContact') }}</span>
         </a>
 
         @if (profile.resume) {
           <a class="btn btn--ghost" [href]="profile.resume" download>
             <app-icon name="download" [size]="18" />
-            <span>Descargar CV</span>
+            <span>{{ i18n.ui('ctaResume') }}</span>
           </a>
         }
       </div>
@@ -62,7 +60,7 @@
     </div>
   </div>
 
-  <a class="hero__scroll" href="#sobre-mi" aria-label="Ir a la sección Sobre mí">
+  <a class="hero__scroll" href="#sobre-mi" [attr.aria-label]="i18n.ui('scrollDown')">
     <app-icon name="arrow-down" [size]="18" />
   </a>
 </section>

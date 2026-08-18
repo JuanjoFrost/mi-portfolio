@@ -1,15 +1,15 @@
 <section class="section" id="habilidades">
   <div class="container">
     <header class="section__head" appReveal>
-      <span class="section__eyebrow">Habilidades</span>
-      <h2 class="section__title">Tecnologías con las que trabajo</h2>
+      <span class="section__eyebrow">{{ i18n.ui('skillsEyebrow') }}</span>
+      <h2 class="section__title">{{ i18n.ui('skillsTitle') }}</h2>
     </header>
   </div>
 
-  @for (group of groups; track group.name; let i = $index) {
+  @for (group of groups; track $index; let i = $index) {
     <div class="row">
       <div class="container">
-        <h3 class="row__label">{{ group.name }}</h3>
+        <h3 class="row__label">{{ i18n.t(group.name) }}</h3>
       </div>
 
       <div class="marquee" [class.marquee--right]="direction(i) === 'right'">
@@ -32,11 +32,11 @@
   }
 
   <div class="container">
-    @if (practices.length) {
+    @if (i18n.t(practices).length) {
       <div class="card practices" appReveal>
-        <h3 class="practices__title">{{ practicesTitle }}</h3>
+        <h3 class="practices__title">{{ i18n.t(practicesTitle) }}</h3>
         <ul class="practices__list">
-          @for (practice of practices; track practice) {
+          @for (practice of i18n.t(practices); track practice) {
             <li class="chip">{{ practice }}</li>
           }
         </ul>
@@ -44,13 +44,13 @@
     }
 
     @if (languages.length) {
-      <h3 class="subtitle" appReveal>Idiomas</h3>
+      <h3 class="subtitle" appReveal>{{ i18n.ui('languages') }}</h3>
 
       <ul class="languages" appReveal>
-        @for (language of languages; track language.name) {
+        @for (language of languages; track $index) {
           <li class="card language">
-            <span class="language__name">{{ language.name }}</span>
-            <span class="language__level">{{ language.level }}</span>
+            <span class="language__name">{{ i18n.t(language.name) }}</span>
+            <span class="language__level">{{ i18n.t(language.level) }}</span>
           </li>
         }
       </ul>

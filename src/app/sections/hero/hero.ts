@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Icon } from '../../shared/icon';
 import { profile } from '../../data/profile.data';
+import { I18n } from '../../i18n/i18n';
 
 @Component({
   selector: 'app-hero',
@@ -9,6 +10,7 @@ import { profile } from '../../data/profile.data';
   styleUrl: './hero.scss',
 })
 export class Hero {
+  protected readonly i18n = inject(I18n);
   protected readonly profile = profile;
 
   protected readonly initials = profile.name

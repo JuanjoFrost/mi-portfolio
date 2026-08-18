@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Reveal } from '../../shared/reveal';
 import { TechIcon } from '../../shared/tech-icon';
 import { profile } from '../../data/profile.data';
+import { I18n } from '../../i18n/i18n';
 
 /** Copias de cada fila. Igual que en la banda de empresas, la pista se
  *  desplaza el ancho de una copia exacta para que el bucle no tenga costura. */
@@ -14,6 +15,7 @@ const TRACK_COPIES = 4;
   styleUrl: './skills.scss',
 })
 export class Skills {
+  protected readonly i18n = inject(I18n);
   protected readonly groups = profile.skills;
   protected readonly practicesTitle = profile.practicesTitle;
   protected readonly practices = profile.practices;

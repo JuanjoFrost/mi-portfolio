@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Reveal } from '../../shared/reveal';
 import { profile } from '../../data/profile.data';
+import { I18n } from '../../i18n/i18n';
 
 /**
  * El carrusel se mueve con una animación CSS sobre una pista duplicada.
@@ -17,6 +18,7 @@ const TRACK_COPIES = 4;
   styleUrl: './companies.scss',
 })
 export class Companies {
+  protected readonly i18n = inject(I18n);
   protected readonly lead = profile.companiesLead;
   protected readonly items = profile.companies;
   protected readonly copies = Array.from({ length: TRACK_COPIES }, (_, index) => index);

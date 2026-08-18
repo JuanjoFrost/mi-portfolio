@@ -2,8 +2,8 @@
   <section class="section section--alt" id="proyectos">
     <div class="container">
       <header class="section__head" appReveal>
-        <span class="section__eyebrow">Portfolio</span>
-        <h2 class="section__title">Proyectos</h2>
+        <span class="section__eyebrow">{{ i18n.ui('projectsEyebrow') }}</span>
+        <h2 class="section__title">{{ i18n.ui('projectsTitle') }}</h2>
       </header>
 
       <div class="projects">
@@ -20,7 +20,7 @@
               }
             </h3>
 
-            <p class="project__desc">{{ project.description }}</p>
+            <p class="project__desc">{{ i18n.t(project.description) }}</p>
 
             <ul class="project__tech">
               @for (tech of project.tech; track tech) {

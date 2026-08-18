@@ -1,15 +1,15 @@
 <section class="section" id="sobre-mi">
   <div class="container">
     <header class="section__head" appReveal>
-      <span class="section__eyebrow">Sobre mí</span>
-      <h2 class="section__title">Qué puedo hacer por tu proyecto</h2>
-      @for (paragraph of profile.about; track $index) {
+      <span class="section__eyebrow">{{ i18n.ui('aboutEyebrow') }}</span>
+      <h2 class="section__title">{{ i18n.ui('aboutTitle') }}</h2>
+      @for (paragraph of i18n.t(profile.about); track $index) {
         <p class="section__lead">{{ paragraph }}</p>
       }
     </header>
 
     <ul class="stats" appReveal>
-      @for (stat of stats; track stat.label) {
+      @for (stat of stats(); track stat.label) {
         <li class="stat">
           <span class="stat__value">{{ stat.value }}</span>
           <span class="stat__label">{{ stat.label }}</span>
@@ -18,22 +18,22 @@
     </ul>
 
     <ul class="pillars">
-      @for (pillar of pillars; track pillar.title) {
+      @for (pillar of pillars; track pillar.icon) {
         <li class="card pillar" appReveal>
           <span class="pillar__icon">
             <app-icon [name]="pillar.icon" [size]="24" />
           </span>
-          <h3 class="pillar__title">{{ pillar.title }}</h3>
-          <p class="pillar__text">{{ pillar.description }}</p>
+          <h3 class="pillar__title">{{ i18n.t(pillar.title) }}</h3>
+          <p class="pillar__text">{{ i18n.t(pillar.description) }}</p>
         </li>
       }
     </ul>
 
     <div class="card deliverables" appReveal>
-      <h3 class="deliverables__title">{{ deliverablesTitle }}</h3>
+      <h3 class="deliverables__title">{{ i18n.t(deliverablesTitle) }}</h3>
 
       <ul class="deliverables__list">
-        @for (item of deliverables; track item) {
+        @for (item of i18n.t(deliverables); track item) {
           <li class="deliverables__item">
             <app-icon name="check" [size]="17" />
             <span>{{ item }}</span>

@@ -98,7 +98,9 @@ p {
   margin: 0;
 }
 
-ul {
+/* La cronología usa <ol> por semántica, pero sin los números por defecto */
+ul,
+ol {
   margin: 0;
   padding: 0;
   list-style: none;

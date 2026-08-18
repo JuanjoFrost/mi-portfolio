@@ -1,54 +1,87 @@
 <section class="section section--alt" id="experiencia">
   <div class="container">
     <header class="section__head" appReveal>
-      <span class="section__eyebrow">Trayectoria</span>
-      <h2 class="section__title">Experiencia profesional</h2>
+      <span class="section__eyebrow">{{ i18n.ui('experienceEyebrow') }}</span>
+      <h2 class="section__title">{{ i18n.ui('experienceTitle') }}</h2>
     </header>
 
     <ol class="timeline">
-      @for (job of items; track job.company + job.start) {
+      @for (company of companies(); track company.company) {
         <li class="timeline__item" appReveal>
-          <span class="timeline__dot" aria-hidden="true"></span>
+          <span class="logo" [class.logo--text]="!company.logo">
+            @if (company.logo) {
+              <img [src]="company.logo" [alt]="company.company" loading="lazy" decoding="async" />
+            } @else {
+              {{ company.initials }}
+            }
+          </span>
 
-          <article class="card timeline__card">
-            <div class="timeline__meta">
-              <span class="chip chip--accent">{{ job.start }} — {{ job.end || 'Actualidad' }}</span>
-              @if (job.type) {
-                <span class="timeline__type">{{ job.type }}</span>
-              }
-            </div>
+          <article class="card job">
+            <header class="job__head">
+              <h3 class="job__company">
+                {{ company.company }}
+                @if (company.current) {
+                  <span class="badge">
+                    <span class="badge__dot" aria-hidden="true"></span>
+                    {{ i18n.ui('current') }}
+                  </span>
+                }
+              </h3>
 
-            <h3 class="timeline__role">{{ job.role }}</h3>
-
-            <p class="timeline__company">
-              @if (job.companyUrl) {
-                <a [href]="job.companyUrl" target="_blank" rel="noopener">
-                  {{ job.company }}
-                  <app-icon name="external" [size]="14" />
-                </a>
-              } @else {
-                <span>{{ job.company }}</span>
-              }
-              @if (job.location) {
-                <span class="timeline__location">· {{ job.location }}</span>
-              }
-            </p>
-
-            @if (job.highlights.length) {
-              <ul class="timeline__highlights">
-                @for (highlight of job.highlights; track $index) {
-                  <li>{{ highlight }}</li>
+              <ul class="job__meta">
+                <li>
+                  <app-icon name="clock" [size]="15" />
+                  <span>{{ company.period }} · {{ company.duration }}</span>
+                </li>
+                @if (company.location) {
+                  <li>
+                    <app-icon name="location" [size]="15" />
+                    <span>{{ company.location }}</span>
+                  </li>
+                }
+                @if (company.type) {
+                  <li>
+                    <app-icon name="briefcase" [size]="15" />
+                    <span>{{ company.type }}</span>
+                  </li>
                 }
               </ul>
-            }
+            </header>
 
-            @if (job.tech?.length) {
-              <ul class="timeline__tech">
-                @for (tech of job.tech; track tech) {
-                  <li class="chip">{{ tech }}</li>
-                }
-              </ul>
-            }
+            <ol class="roles" [class.roles--multiple]="company.roles.length > 1">
+              @for (role of company.roles; track role.id) {
+                <li class="role">
+                  <h4 class="role__title">{{ role.role }}</h4>
+                  <p class="role__period">{{ role.period }} · {{ role.duration }}</p>
+
+                  @if (role.highlights.length) {
+                    <ul class="role__highlights">
+                      @for (highlight of visibleHighlights(role); track $index) {
+                        <li>{{ highlight }}</li>
+                      }
+                    </ul>
+                  }
+
+                  @if (role.hiddenCount) {
+                    <button type="button" class="more" (click)="toggle(role.id)">
+                      {{
+                        isExpanded(role.id)
+                          ? i18n.ui('showLess')
+                          : i18n.uiCount('showMore', role.hiddenCount)
+                      }}
+                    </button>
+                  }
+
+                  @if (role.tech?.length) {
+                    <ul class="role__tech">
+                      @for (tech of role.tech; track tech) {
+                        <li class="chip">{{ tech }}</li>
+                      }
+                    </ul>
+                  }
+                </li>
+              }
+            </ol>
           </article>
         </li>
       }
