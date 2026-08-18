@@ -1,14 +1,14 @@
 <section class="section" id="formacion">
   <div class="container">
     <header class="section__head" appReveal>
-      <span class="section__eyebrow">Formación</span>
-      <h2 class="section__title">Estudios y certificaciones</h2>
+      <span class="section__eyebrow">{{ i18n.ui('educationEyebrow') }}</span>
+      <h2 class="section__title">{{ i18n.ui('educationTitle') }}</h2>
     </header>
 
     <div class="grid">
-      @for (study of studies; track study.title + study.school) {
+      @for (study of studies(); track study.title + study.school) {
         <article class="card entry" appReveal>
-          <span class="chip chip--accent">{{ study.start }} — {{ study.end }}</span>
+          <span class="chip chip--accent">{{ study.period }}</span>
           <h3 class="entry__title">{{ study.title }}</h3>
           <p class="entry__sub">{{ study.school }}</p>
           @if (study.description) {
@@ -18,13 +18,13 @@
       }
     </div>
 
-    @if (certifications.length) {
-      <h3 class="subtitle" appReveal>Certificaciones</h3>
+    @if (certifications().length) {
+      <h3 class="subtitle" appReveal>{{ i18n.ui('certifications') }}</h3>
 
       <div class="grid">
-        @for (cert of certifications; track cert.name) {
+        @for (cert of certifications(); track cert.name) {
           <article class="card entry" appReveal>
-            <span class="chip">{{ cert.date }}</span>
+            <span class="chip">{{ cert.formattedDate }}</span>
             <h4 class="entry__title entry__title--sm">
               @if (cert.url) {
                 <a [href]="cert.url" target="_blank" rel="noopener">
@@ -41,13 +41,13 @@
       </div>
     }
 
-    @if (volunteering.length) {
-      <h3 class="subtitle" appReveal>Voluntariado</h3>
+    @if (volunteering().length) {
+      <h3 class="subtitle" appReveal>{{ i18n.ui('volunteering') }}</h3>
 
       <div class="grid">
-        @for (item of volunteering; track item.role + item.organization) {
+        @for (item of volunteering(); track item.role + item.organization) {
           <article class="card entry" appReveal>
-            <span class="chip">{{ item.date }}</span>
+            <span class="chip">{{ item.formattedDate }}</span>
             <h4 class="entry__title entry__title--sm">{{ item.role }}</h4>
             <p class="entry__sub">{{ item.organization }}</p>
             @if (item.description) {

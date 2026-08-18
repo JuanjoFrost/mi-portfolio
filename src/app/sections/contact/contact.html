@@ -1,9 +1,9 @@
 <section class="section section--alt" id="contacto">
   <div class="container">
     <header class="section__head" appReveal>
-      <span class="section__eyebrow">Contacto</span>
-      <h2 class="section__title">Hablemos de tu proyecto</h2>
-      <p class="section__lead">{{ lead }}</p>
+      <span class="section__eyebrow">{{ i18n.ui('contactEyebrow') }}</span>
+      <h2 class="section__title">{{ i18n.ui('contactTitle') }}</h2>
+      <p class="section__lead">{{ i18n.t(lead) }}</p>
     </header>
 
     <ul class="contact">
@@ -32,8 +32,8 @@
             <app-icon name="location" [size]="20" />
           </span>
           <span class="contact__text">
-            <span class="contact__label">Ubicación</span>
-            <span class="contact__value">{{ location }}</span>
+            <span class="contact__label">{{ i18n.ui('location') }}</span>
+            <span class="contact__value">{{ i18n.t(location) }}</span>
           </span>
         </div>
       </li>

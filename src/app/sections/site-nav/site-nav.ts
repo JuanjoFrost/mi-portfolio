@@ -1,10 +1,12 @@
-import { Component, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
 import { Icon } from '../../shared/icon';
 import { profile } from '../../data/profile.data';
+import { I18n } from '../../i18n/i18n';
+import { UiKey } from '../../i18n/ui';
 
 interface NavLink {
   id: string;
-  label: string;
+  label: UiKey;
 }
 
 @Component({
@@ -14,6 +16,7 @@ interface NavLink {
   styleUrl: './site-nav.scss',
 })
 export class SiteNav implements OnInit, OnDestroy {
+  protected readonly i18n = inject(I18n);
   protected readonly name = profile.name;
   protected readonly initials = profile.name
     .split(' ')
@@ -23,12 +26,12 @@ export class SiteNav implements OnInit, OnDestroy {
     .join('');
 
   protected readonly links: NavLink[] = [
-    { id: 'sobre-mi', label: 'Sobre mí' },
-    { id: 'experiencia', label: 'Experiencia' },
-    { id: 'formacion', label: 'Formación' },
-    ...(profile.projects.length ? [{ id: 'proyectos', label: 'Proyectos' }] : []),
-    { id: 'habilidades', label: 'Habilidades' },
-    { id: 'contacto', label: 'Contacto' },
+    { id: 'sobre-mi', label: 'navAbout' },
+    { id: 'experiencia', label: 'navExperience' },
+    { id: 'formacion', label: 'navEducation' },
+    ...(profile.projects.length ? ([{ id: 'proyectos', label: 'navProjects' }] as NavLink[]) : []),
+    { id: 'habilidades', label: 'navSkills' },
+    { id: 'contacto', label: 'navContact' },
   ];
 
   protected readonly menuOpen = signal(false);
@@ -66,6 +69,11 @@ export class SiteNav implements OnInit, OnDestroy {
     this.theme.set(next);
     document.documentElement.dataset['theme'] = next;
     localStorage.setItem('portfolio-theme', next);
+  }
+
+  /** El botón muestra el idioma al que se cambiaría, no el activo. */
+  protected otherLang(): string {
+    return this.i18n.lang() === 'es' ? 'EN' : 'ES';
   }
 
   /** Resalta en el menú la sección visible en pantalla. */

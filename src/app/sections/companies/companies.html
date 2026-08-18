@@ -1,7 +1,7 @@
 @if (items.length) {
-  <section class="companies" aria-label="Empresas y equipos con los que he trabajado">
+  <section class="companies" [attr.aria-label]="i18n.t(lead)">
     <div class="container" appReveal>
-      <p class="companies__lead">{{ lead }}</p>
+      <p class="companies__lead">{{ i18n.t(lead) }}</p>
     </div>
 
     <div class="marquee">

@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Reveal } from '../../shared/reveal';
 import { Icon } from '../../shared/icon';
 import { profile } from '../../data/profile.data';
+import { I18n } from '../../i18n/i18n';
 
 @Component({
   selector: 'app-contact',
@@ -10,6 +11,7 @@ import { profile } from '../../data/profile.data';
   styleUrl: './contact.scss',
 })
 export class Contact {
+  protected readonly i18n = inject(I18n);
   protected readonly socials = profile.socials;
   protected readonly location = profile.location;
   protected readonly lead = profile.contactLead;

@@ -1,4 +1,4 @@
-<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<a class="skip-link" href="#contenido">{{ i18n.ui('skipToContent') }}</a>
 
 <header class="header" [class.header--scrolled]="scrolled()">
   <div class="container header__inner">
@@ -7,7 +7,7 @@
       <span class="brand__name">{{ name }}</span>
     </a>
 
-    <nav class="nav" [class.nav--open]="menuOpen()" aria-label="Navegación principal">
+    <nav class="nav" [attr.aria-label]="i18n.ui('mainNav')">
       <ul class="nav__list">
         @for (link of links; track link.id) {
           <li>
@@ -16,7 +16,7 @@
               [class.nav__link--active]="activeId() === link.id"
               [href]="'#' + link.id"
               (click)="closeMenu()"
-              >{{ link.label }}</a
+              >{{ i18n.ui(link.label) }}</a
             >
           </li>
         }
@@ -26,9 +26,18 @@
     <div class="header__actions">
       <button
         type="button"
+        class="lang-btn"
+        (click)="i18n.toggle()"
+        [attr.aria-label]="i18n.ui('switchLang')"
+      >
+        {{ otherLang() }}
+      </button>
+
+      <button
+        type="button"
         class="icon-btn"
         (click)="toggleTheme()"
-        [attr.aria-label]="theme() === 'dark' ? 'Activar tema claro' : 'Activar tema oscuro'"
+        [attr.aria-label]="theme() === 'dark' ? i18n.ui('toLightTheme') : i18n.ui('toDarkTheme')"
       >
         <app-icon [name]="theme() === 'dark' ? 'sun' : 'moon'" [size]="18" />
       </button>
@@ -39,7 +48,7 @@
         (click)="toggleMenu()"
         [attr.aria-expanded]="menuOpen()"
         aria-controls="menu-principal"
-        [attr.aria-label]="menuOpen() ? 'Cerrar menú' : 'Abrir menú'"
+        [attr.aria-label]="menuOpen() ? i18n.ui('closeMenu') : i18n.ui('openMenu')"
       >
         <app-icon [name]="menuOpen() ? 'close' : 'menu'" [size]="20" />
       </button>
@@ -47,7 +56,7 @@
   </div>
 
   @if (menuOpen()) {
-    <nav class="drawer" id="menu-principal" aria-label="Navegación móvil">
+    <nav class="drawer" id="menu-principal" [attr.aria-label]="i18n.ui('mobileNav')">
       <ul>
         @for (link of links; track link.id) {
           <li>
@@ -55,7 +64,7 @@
               [href]="'#' + link.id"
               [class.drawer__link--active]="activeId() === link.id"
               (click)="closeMenu()"
-              >{{ link.label }}</a
+              >{{ i18n.ui(link.label) }}</a
             >
           </li>
         }

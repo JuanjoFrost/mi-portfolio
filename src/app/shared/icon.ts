@@ -14,6 +14,8 @@ export type IconName =
   | 'shield'
   | 'code'
   | 'check'
+  | 'clock'
+  | 'briefcase'
   | 'sun'
   | 'moon'
   | 'menu'
@@ -45,6 +47,10 @@ const PATHS: Record<IconName, { d: string; filled?: boolean }> = {
   shield: { d: 'M12 3 19.5 6v5.5c0 4.4-3 8.2-7.5 9.5-4.5-1.3-7.5-5.1-7.5-9.5V6L12 3Zm-3 9 2 2 4-4' },
   code: { d: 'm8.5 8-4.5 4 4.5 4M15.5 8l4.5 4-4.5 4M13.8 4.5l-3.6 15' },
   check: { d: 'm5 13 4 4L19 7' },
+  clock: { d: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-13.2V12l3.4 2' },
+  briefcase: {
+    d: 'M3.75 8.25h16.5v11.25H3.75zM8.75 8.25V6a1.5 1.5 0 0 1 1.5-1.5h3.5a1.5 1.5 0 0 1 1.5 1.5v2.25',
+  },
   external: { d: 'M14 4.5h5.5V10M19 5l-8 8M18 14v5.5H4.5V6H10' },
   sun: {
     d: 'M12 16.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9ZM12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8',
