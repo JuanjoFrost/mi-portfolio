@@ -33,21 +33,27 @@ jobs:
 
       # En una página de proyecto el sitio cuelga de /<repo>/, así que el
       # base href debe coincidir o se romperán logos y enlaces internos.
-      # En una página de usuario (usuario.github.io) cuelga de la raíz.
+      # Cuelga de la raíz en dos casos: con dominio propio (lo delata el
+      # fichero public/CNAME) y en una página de usuario (usuario.github.io).
       - name: Calcular base href
         id: base
         run: |
           repo="${{ github.event.repository.name }}"
-          if [[ "$repo" == *.github.io ]]; then
+          if [[ -f public/CNAME || "$repo" == *.github.io ]]; then
             echo "href=/" >> "$GITHUB_OUTPUT"
           else
             echo "href=/$repo/" >> "$GITHUB_OUTPUT"
           fi
+          cat "$GITHUB_OUTPUT"
 
       - name: Compilar
         run: npm run build -- --base-href "${{ steps.base.outputs.href }}"
 
+      # `enablement` activa Pages desde el propio workflow. Sin esto, la primera
+      # ejecución en un repo recién creado falla porque Pages aún no existe.
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - uses: actions/upload-pages-artifact@v3
         with:
