@@ -1,7 +1,16 @@
 .contact {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 1rem;
+
+  > li {
+    /* Cada tarjeta ocupa lo que pide su contenido: no crece para rellenar.
+       Sí puede encoger (min-width: 0) para que un email largo parta de línea
+       en pantallas estrechas en lugar de desbordar. */
+    flex: 0 1 auto;
+
+    min-width: 0;
+  }
 
   &__item {
     display: flex;
@@ -50,4 +59,29 @@
     /* Los emails largos no deben desbordar la tarjeta */
     overflow-wrap: anywhere;
   }
+}
+
+.layout {
+  display: grid;
+  gap: 1.25rem;
+
+  &__aside {
+    margin-bottom: 0.85rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+}
+
+@media (min-width: 900px) {
+  .layout--split {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+  }
+}
+
+.layout__cta {
+  justify-self: start;
 }

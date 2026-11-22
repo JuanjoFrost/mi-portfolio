@@ -1,0 +1,93 @@
+.form {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1.3rem, 4vw, 1.9rem);
+
+  &__title {
+    font-size: 1.12rem;
+  }
+
+  &__field {
+    display: grid;
+    gap: 0.35rem;
+
+    label {
+      font-size: 0.85rem;
+      font-weight: 550;
+      color: var(--text-muted);
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.95rem;
+      transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+
+      &:focus {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px var(--accent-soft);
+      }
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 7rem;
+    }
+  }
+
+  /* Franja de aviso: debe ser imposible publicar esto sin darse cuenta */
+  &__preview {
+    padding: 0.6rem 0.8rem;
+    border: 1px dashed var(--accent);
+    border-radius: var(--radius-sm);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.85rem;
+  }
+
+  &__error {
+    color: #d64545;
+    font-size: 0.82rem;
+  }
+
+  /* Fuera de pantalla en vez de display:none: los bots ignoran lo oculto */
+  &__honeypot {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  &__submit {
+    justify-self: start;
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: progress;
+      transform: none;
+    }
+  }
+
+  &__status {
+    font-size: 0.9rem;
+
+    &--ok {
+      color: var(--accent);
+      font-weight: 550;
+    }
+
+    &--ko {
+      color: #d64545;
+    }
+  }
+}

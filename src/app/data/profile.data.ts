@@ -13,7 +13,7 @@ import { Profile } from './profile.model';
  * ========================================================================== */
 
 export const profile: Profile = {
-  name: 'Juan José Marco González',
+  name: 'Juanjo',
 
   headline: {
     es: 'Ingeniero en Informática · Desarrollo web y móvil a medida',
@@ -21,12 +21,12 @@ export const profile: Profile = {
   },
 
   location: {
-    es: 'Gran Santiago, Región Metropolitana, Chile',
+    es: 'Santiago, Región Metropolitana, Chile',
     en: 'Greater Santiago, Chile',
   },
 
   tagline: {
-    es: 'Diseño y construyo aplicaciones web y móviles a medida: del modelo de datos a la interfaz, con la arquitectura que tu producto necesita para crecer.',
+    es: 'Diseño y construyo aplicaciones web y móviles a medida: desde la planificación hasta la puesta en marcha con la arquitectura que tu producto necesita para crecer.',
     en: 'I design and build custom web and mobile applications: from the data model to the interface, with the architecture your product needs to grow.',
   },
 
@@ -47,9 +47,11 @@ export const profile: Profile = {
   companies: [
     { name: 'IBM', logo: 'logos/ibm.svg' },
     { name: 'Loomis', logo: 'logos/loomis.svg' },
+    { name: 'SKC Maquinarias', logo: 'logos/skc.webp' },
     { name: 'ACL', logo: 'logos/acl.png' },
     { name: 'Gatblac', logo: 'logos/gatblac.webp' },
     { name: 'E-CertChile', logo: 'logos/ecertchile.png' },
+    { name: 'Controla Gestión', logo: 'logos/controlagestion.png' },
   ],
 
   // Inicio de la carrera en tecnología (E-CertChile). Alimenta el contador de años.
@@ -126,6 +128,14 @@ export const profile: Profile = {
       'The code and the repositories are yours from day one',
     ],
   },
+
+  // Consigue la tuya gratis en https://web3forms.com (te la envían por email).
+  // Mientras esté vacía, la sección de contacto muestra solo las tarjetas.
+  formAccessKey: '',
+
+  // Solo para ver el formulario mientras no haya clave. Ponlo en false
+  // (o consigue la clave) antes de publicar: en vista previa no envía nada.
+  formPreview: true,
 
   socials: [
     {

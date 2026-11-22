@@ -1,0 +1,63 @@
+<form class="card form" (ngSubmit)="submit()" [formGroup]="form" novalidate>
+  <h3 class="form__title">{{ i18n.ui('formTitle') }}</h3>
+
+  @if (isPreview) {
+    <p class="form__preview">{{ i18n.ui('formPreviewNotice') }}</p>
+  }
+
+  <div class="form__field">
+    <label for="form-name">{{ i18n.ui('formName') }}</label>
+    <input id="form-name" type="text" formControlName="name" autocomplete="name" required />
+    @if (invalid('name')) {
+      <p class="form__error">{{ i18n.ui('formRequired') }}</p>
+    }
+  </div>
+
+  <div class="form__field">
+    <label for="form-email">{{ i18n.ui('formEmail') }}</label>
+    <input id="form-email" type="email" formControlName="email" autocomplete="email" required />
+    @if (invalid('email')) {
+      <p class="form__error">
+        {{
+          form.controls.email.hasError('required')
+            ? i18n.ui('formRequired')
+            : i18n.ui('formInvalidEmail')
+        }}
+      </p>
+    }
+  </div>
+
+  <div class="form__field">
+    <label for="form-message">{{ i18n.ui('formMessage') }}</label>
+    <textarea
+      id="form-message"
+      rows="5"
+      formControlName="message"
+      [attr.placeholder]="i18n.ui('formMessageHint')"
+      required
+    ></textarea>
+    @if (invalid('message')) {
+      <p class="form__error">{{ i18n.ui('formRequired') }}</p>
+    }
+  </div>
+
+  <!-- Señuelo antispam: oculto para personas, visible para bots -->
+  <label class="form__honeypot" aria-hidden="true">
+    <input type="checkbox" formControlName="botcheck" tabindex="-1" autocomplete="off" />
+  </label>
+
+  <button class="btn btn--primary form__submit" type="submit" [disabled]="status() === 'sending'">
+    <app-icon name="email" [size]="18" />
+    <span>{{ status() === 'sending' ? i18n.ui('formSending') : i18n.ui('formSubmit') }}</span>
+  </button>
+
+  <p class="form__status" role="status" aria-live="polite">
+    @if (status() === 'preview') {
+      <span class="form__status--ko">{{ i18n.ui('formPreviewNotice') }}</span>
+    } @else if (status() === 'sent') {
+      <span class="form__status--ok">{{ i18n.ui('formSuccess') }}</span>
+    } @else if (status() === 'error') {
+      <span class="form__status--ko">{{ i18n.ui('formError') }}</span>
+    }
+  </p>
+</form>

@@ -6,37 +6,35 @@
       <p class="section__lead">{{ i18n.t(lead) }}</p>
     </header>
 
-    <ul class="contact">
-      @for (social of socials; track social.url) {
-        <li appReveal>
-          <a
-            class="card contact__item"
-            [href]="social.url"
-            [attr.target]="isExternal(social.icon) ? '_blank' : null"
-            rel="noopener"
-          >
-            <span class="contact__icon">
-              <app-icon [name]="social.icon" [size]="20" />
-            </span>
-            <span class="contact__text">
-              <span class="contact__label">{{ social.label }}</span>
-              <span class="contact__value">{{ social.value || social.label }}</span>
-            </span>
-          </a>
-        </li>
+    <div class="layout" [class.layout--split]="hasForm">
+      @if (hasForm) {
+        <button type="button" class="btn btn--primary layout__cta" (click)="contactDialog.open()">
+          <app-icon name="email" [size]="18" />
+          <span>{{ i18n.ui('openFormCta') }}</span>
+        </button>
       }
 
-      <li appReveal>
-        <div class="card contact__item contact__item--static">
-          <span class="contact__icon">
-            <app-icon name="location" [size]="20" />
-          </span>
-          <span class="contact__text">
-            <span class="contact__label">{{ i18n.ui('location') }}</span>
-            <span class="contact__value">{{ i18n.t(location) }}</span>
-          </span>
-        </div>
-      </li>
-    </ul>
+      <div>
+        @if (hasForm) {
+          <p class="layout__aside">{{ i18n.ui('formOrDirect') }}</p>
+        }
+        <ul class="channels">
+          @for (social of socials; track social.url) {
+            <li appReveal>
+              <a
+                [class]="'channel channel--' + social.icon"
+                [href]="social.url"
+                [attr.target]="isExternal(social.icon) ? '_blank' : null"
+                rel="noopener"
+                [attr.aria-label]="social.label + ': ' + (social.value || social.label)"
+                [attr.title]="social.value || social.label"
+              >
+                <app-icon [name]="social.icon" [size]="28" />
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
   </div>
 </section>

@@ -1,0 +1,19 @@
+@if (enabled) {
+  <dialog #dialogEl class="modal" (close)="onClose()" (click)="onBackdropClick($event)">
+    <div class="modal__inner">
+      <button
+        type="button"
+        class="modal__close"
+        (click)="state.close()"
+        [attr.aria-label]="i18n.ui('closeForm')"
+      >
+        <app-icon name="close" [size]="18" />
+      </button>
+
+      <!-- Se crea y destruye con el diálogo, así cada apertura parte limpia -->
+      @if (state.isOpen()) {
+        <app-contact-form />
+      }
+    </div>
+  </dialog>
+}

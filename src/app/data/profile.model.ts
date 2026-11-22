@@ -140,6 +140,16 @@ export interface Profile {
   deliverablesTitle: Localized;
   /** Lo que incluye siempre el servicio, en formato lista de chequeo. */
   deliverables: Localized<string[]>;
+  /**
+   * Clave de acceso de Web3Forms. Es pública por diseño: identifica a qué
+   * correo reenviar, no da acceso a nada. Vacía = el formulario no se muestra.
+   */
+  formAccessKey: string;
+  /**
+   * Muestra el formulario aunque no haya clave, para poder verlo durante el
+   * diseño. En ese estado no envía nada y se avisa en pantalla.
+   */
+  formPreview: boolean;
   socials: SocialLink[];
   experience: Experience[];
   education: Education[];

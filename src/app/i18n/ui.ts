@@ -59,6 +59,35 @@ export const UI = {
   contactTitle: { es: 'Hablemos de tu proyecto', en: "Let's talk about your project" },
   location: { es: 'Ubicación', en: 'Location' },
 
+  // Formulario
+  formTitle: { es: 'Cuéntame qué necesitas', en: 'Tell me what you need' },
+  formName: { es: 'Nombre', en: 'Name' },
+  formEmail: { es: 'Email', en: 'Email' },
+  formMessage: { es: 'Tu proyecto', en: 'Your project' },
+  formMessageHint: {
+    es: 'Qué quieres construir, en qué plazo y con qué presupuesto aproximado.',
+    en: 'What you want to build, your timeline and an approximate budget.',
+  },
+  formSubmit: { es: 'Enviar mensaje', en: 'Send message' },
+  formSending: { es: 'Enviando…', en: 'Sending…' },
+  formSuccess: {
+    es: 'Mensaje enviado. Te respondo en menos de 24 horas.',
+    en: 'Message sent. I will get back to you within 24 hours.',
+  },
+  formError: {
+    es: 'No se pudo enviar. Escríbeme por WhatsApp o email y lo vemos.',
+    en: 'It could not be sent. Reach me on WhatsApp or email instead.',
+  },
+  formRequired: { es: 'Este campo es obligatorio', en: 'This field is required' },
+  formInvalidEmail: { es: 'Revisa el formato del email', en: 'Check the email format' },
+  formOrDirect: { es: 'O escríbeme directamente', en: 'Or reach me directly' },
+  openFormCta: { es: 'Enviar un mensaje', en: 'Send a message' },
+  closeForm: { es: 'Cerrar formulario', en: 'Close form' },
+  formPreviewNotice: {
+    es: 'Vista previa. No se enviará nada hasta configurar formAccessKey.',
+    en: 'Preview only. Nothing will be sent until formAccessKey is configured.',
+  },
+
   // Pie
   backToTop: { es: 'Volver arriba', en: 'Back to top' },
 

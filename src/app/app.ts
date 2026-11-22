@@ -10,6 +10,7 @@ import { Projects } from './sections/projects/projects';
 import { Skills } from './sections/skills/skills';
 import { Contact } from './sections/contact/contact';
 import { SiteFooter } from './sections/site-footer/site-footer';
+import { ContactModal } from './sections/contact/contact-modal';
 import { I18n } from './i18n/i18n';
 import { profile } from './data/profile.data';
 
@@ -26,6 +27,7 @@ import { profile } from './data/profile.data';
     Skills,
     Contact,
     SiteFooter,
+    ContactModal,
   ],
   templateUrl: './app.html',
   styleUrl: './app.scss',
