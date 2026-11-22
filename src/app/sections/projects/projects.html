@@ -8,7 +8,7 @@
 
       <div class="projects">
         @for (project of items; track project.name) {
-          <article class="card project" appReveal>
+          <article class="card project" appReveal appPointerFx>
             <h3 class="project__title">
               @if (project.url) {
                 <a [href]="project.url" target="_blank" rel="noopener">

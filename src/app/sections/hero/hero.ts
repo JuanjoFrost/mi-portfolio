@@ -1,11 +1,12 @@
 import { Component, inject } from '@angular/core';
 import { Icon } from '../../shared/icon';
+import { PointerFx } from '../../shared/pointer-fx';
 import { profile } from '../../data/profile.data';
 import { I18n } from '../../i18n/i18n';
 
 @Component({
   selector: 'app-hero',
-  imports: [Icon],
+  imports: [Icon, PointerFx],
   templateUrl: './hero.html',
   styleUrl: './hero.scss',
 })

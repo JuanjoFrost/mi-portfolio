@@ -4,6 +4,28 @@
   background:
     radial-gradient(circle at 15% 0%, var(--accent-soft), transparent 55%),
     linear-gradient(180deg, var(--bg-soft), var(--bg));
+  /* Crea un contexto propio para que el foco quede entre el fondo y el contenido */
+  isolation: isolate;
+
+  /* Foco de luz que sigue al cursor (variables publicadas por appPointerFx) */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(
+      600px circle at var(--mx, 50%) var(--my, 50%),
+      color-mix(in srgb, var(--accent) 14%, transparent),
+      transparent 60%
+    );
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+
+  &.is-pointer-active::before {
+    opacity: 1;
+  }
 
   &__inner {
     display: grid;
@@ -92,11 +114,17 @@
     inset: -12%;
     border-radius: 50%;
     background: radial-gradient(circle, var(--accent-soft), transparent 68%);
+    /* Parallax suave: el halo se desplaza hacia el cursor */
+    transform: translate(calc(var(--nx, 0) * 24px), calc(var(--ny, 0) * 24px));
+    transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
 
   &__photo,
   &__avatar {
     position: relative;
+    /* ...y la foto, un poco en sentido contrario, para dar profundidad */
+    transform: translate(calc(var(--nx, 0) * -6px), calc(var(--ny, 0) * -6px));
+    transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
     width: clamp(11rem, 40vw, 17.5rem);
     aspect-ratio: 1;
     border-radius: 50%;

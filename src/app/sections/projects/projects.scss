@@ -7,14 +7,46 @@
 .project {
   display: flex;
   flex-direction: column;
+  position: relative;
+  /* El brillo (::after) se pinta sobre el fondo de la tarjeta pero bajo el texto */
+  isolation: isolate;
   padding: clamp(1.2rem, 3.5vw, 1.6rem);
   transition:
-    transform 0.2s ease,
+    transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
     border-color 0.2s ease;
 
   &:hover {
     transform: translateY(-3px);
     border-color: var(--accent);
+  }
+
+  /* Tilt 3D: el lado bajo el cursor se hunde ligeramente (variables de appPointerFx) */
+  &.is-pointer-active {
+    transform: perspective(900px) rotateX(calc(var(--ny, 0) * -5deg))
+      rotateY(calc(var(--nx, 0) * 5deg)) translateY(-3px);
+    transition:
+      transform 0.12s ease-out,
+      border-color 0.2s ease;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+      320px circle at var(--mx, 50%) var(--my, 50%),
+      color-mix(in srgb, var(--accent) 12%, transparent),
+      transparent 65%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  &.is-pointer-active::after {
+    opacity: 1;
   }
 
   &__title {
